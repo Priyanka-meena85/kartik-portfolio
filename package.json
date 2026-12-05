@@ -1,0 +1,14 @@
+{
+  "name": "kartik-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kartik Pareek: cybersecurity engineer portfolio (static site, Three.js scenes bundled with esbuild).",
+  "scripts": {
+    "build": "esbuild src/scenes.js --bundle --minify --format=esm --outfile=assets/scenes.js",
+    "serve": "python -m http.server 4417 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.187.0"
+  }
+}
