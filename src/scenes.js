@@ -242,7 +242,8 @@ function initPipe(wrap, canvas) {
   const track = new LineSegments(trackGeo, new LineBasicMaterial({ transparent: true, opacity: 0.4 })); scene.add(track);
 
   const sphereG = new SphereGeometry(0.14, 14, 14), boxG = new BoxGeometry(0.26, 0.26, 0.26);
-  const POOL = 30;
+  const POOL = 14;
+  let spawned = 0;
   const pk = Array.from({ length: POOL }, () => {
     const m = new Mesh(sphereG, new MeshBasicMaterial({ transparent: true })); m.visible = false; scene.add(m);
     return { m, on: false };
@@ -259,7 +260,7 @@ function initPipe(wrap, canvas) {
 
   function spawn(x0) {
     const p = pk.find(q => !q.on); if (!p) return;
-    p.on = true; p.x = x0 ?? -8.8; p.y = 0; p.z = rnd(-0.5, 0.5); p.real = Math.random() < 0.32; p.v = rnd(1.3, 1.9);
+    p.on = true; p.x = x0 ?? -8.8; p.y = 0; p.z = rnd(-0.5, 0.5); p.real = (++spawned % 5) === 0; p.v = rnd(1.3, 1.9);
     p.g = 0; p.dead = false; p.t = 0; p.box = false; p.m.geometry = sphereG; p.m.scale.setScalar(1);
     p.m.material.color.copy(p.real ? P.warn : P.accent2); p.m.material.opacity = 1; p.m.visible = true;
   }
@@ -342,7 +343,7 @@ function initPipe(wrap, canvas) {
     cam.lx += (GX[sel] * 0.55 - cam.lx) * Math.min(1, dt * 3);
     camera.position.set(cam.lx * 0.9 + ptr.x * 1.4, 2.1 - ptr.y * 0.7, cam.dist);
     camera.lookAt(cam.lx, -0.1, 0);
-    acc += dt; if (acc > 0.5) { acc = 0; spawn(); }
+    acc += dt; if (acc > 1.1) { acc = 0; spawn(); }
     step(dt);
     gates.forEach((g, i) => {
       const on = i === sel;
@@ -358,7 +359,7 @@ function initPipe(wrap, canvas) {
     renderer.render(scene, camera);
     placeLabels(cam.w, cam.h);
   });
-  if (reduce) { for (let i = 0; i < 8; i++) { spawn(-7 + i * 1.6); step(0.1); } ctl.redraw(); }
+  if (reduce) { for (let i = 0; i < 5; i++) { spawn(-7 + i * 2.6); step(0.1); } ctl.redraw(); }
 }
 
 
