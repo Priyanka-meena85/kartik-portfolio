@@ -1,0 +1,15 @@
+# Kartik Pareek
+
+> Cybersecurity engineer in Jaipur, India. SOC Tier-1 and EDR triage at AdVran, detection engineering (Wazuh, Splunk, Sentinel, MITRE ATT&CK) and IT/OT security. Open to SOC analyst, detection engineer and OT security roles.
+
+## Pages
+- [Portfolio](https://kartik-portfolio-tan.vercel.app/): experience, projects, detection lifecycle, stack, credentials and contact
+- [Resume (PDF)](https://kartik-portfolio-tan.vercel.app/Kartik_Pareek_Resume.pdf): current resume
+
+## Profiles
+- [LinkedIn](https://www.linkedin.com/in/kartik-pareek-783b5123a)
+- [GitHub](https://github.com/KARTIK614)
+- [TryHackMe](https://tryhackme.com/p/10warewolf01)
+
+## Contact
+- kartikpareek614@gmail.com

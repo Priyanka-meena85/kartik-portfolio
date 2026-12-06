@@ -7,7 +7,7 @@
   root.classList.add('js');
   $('#yr').textContent = new Date().getFullYear();
 
-  /* ───── theme (light by default) ───── */
+  /* ───── theme (dark by default) ───── */
   const themeBtn = $('#themeBtn'), meta = $('#metaTheme');
   const paintTheme = t => {
     root.dataset.theme = t;
